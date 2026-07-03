@@ -21,20 +21,27 @@ function Hero() {
                 <div className={styles.content}>
 
                     <span className={styles.badge}>
-                        Especialistas em gerenciamento de obras
+                        FACCON ENGENHARIA - GERENCIAMENTO DE OBRAS
                     </span>
 
                     <h1>
-                        Sua obra,
+                        Sua obra, do planejamento à
                         <br />
-                        do planejamento
+                         <span>entrega</span>, com controle e 
                         <br />
-                        à <span>entrega.</span>
+                        tranquilidade.
+
+
                     </h1>
 
                     <p>
-                        A Faccon Engenharia assume o gerenciamento completo da sua obra,
-                        garantindo prazo, qualidade e o melhor uso do seu investimento.
+                        A Faccon Engenharia assume o gerenciamento completo 
+                                                <br />
+
+                        completo da sua obra, garantindo prazo, qualidade e o 
+                                                <br />
+
+                        melhor uso do seu investimento.
                     </p>
 
                     <div className={styles.buttons}>
