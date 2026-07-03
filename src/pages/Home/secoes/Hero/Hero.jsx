@@ -1,99 +1,79 @@
 import styles from "./Hero.module.css";
-import { HERO } from "../../../../data/hero";
-import { FaArrowRight } from "react-icons/fa";
 
-import obraHero from "../../../../assets/images/hero.jpeg";
+import heroImage from "../../../../assets/images/hero/hero.png";
+
+import ObraDestaque from "./components/ObraDestaque/ObraDestaque";
+
+import { FaArrowRight } from "react-icons/fa";
 
 function Hero() {
     return (
-        <section className={styles.hero}>
-
-            {/* Background decorativo */}
-            <div className={styles.background}></div>
+        <section
+            className={styles.hero}
+            style={{
+                backgroundImage: `url(${heroImage})`,
+            }}
+        >
+            <div className={styles.overlay}></div>
 
             <div className={`container ${styles.container}`}>
 
-                {/* Lado esquerdo */}
                 <div className={styles.content}>
 
                     <span className={styles.badge}>
-                        {HERO.badge}
+                        Especialistas em gerenciamento de obras
                     </span>
 
-                    <h1 className={styles.title}>
+                    <h1>
                         Sua obra,
                         <br />
-                        do planejamento à
-                        <span> entrega.</span>
+                        do planejamento
+                        <br />
+                        à <span>entrega.</span>
                     </h1>
 
-                    <p className={styles.description}>
-                        {HERO.descricao}
+                    <p>
+                        A Faccon Engenharia assume o gerenciamento completo da sua obra,
+                        garantindo prazo, qualidade e o melhor uso do seu investimento.
                     </p>
 
                     <div className={styles.buttons}>
 
-                        <a href="#contato" className={styles.primaryButton}>
+                        <a
+                            href="#contato"
+                            className={styles.primary}
+                        >
                             Fale com a Faccon
                         </a>
 
-                        <a href="#servicos" className={styles.secondaryButton}>
+                        <a
+                            href="#servicos"
+                            className={styles.secondary}
+                        >
                             Conheça os serviços
+
                             <FaArrowRight />
                         </a>
 
                     </div>
 
-                    <div className={styles.stats}>
-
-                        {HERO.estatisticas.map((item) => (
-
-                            <div
-                                key={item.numero}
-                                className={styles.stat}
-                            >
-                                <h3>{item.numero}</h3>
-                                <p>{item.texto}</p>
-                            </div>
-
-                        ))}
-
-                    </div>
-
                 </div>
 
-                {/* Card lateral */}
+                <div className={styles.cardContainer}>
 
-                <div className={styles.card}>
+    <div className={styles.cardHeader}>
 
-                    <span className={styles.cardStatus}>
-                        ● Em andamento
-                    </span>
+        <span className={styles.cardLinha}></span>
 
-                    <h3>
-                        Panobianco
-                        <br />
-                        Nova Europa
-                    </h3>
+        <p>Projeto em destaque</p>
 
-                    <p>
-                        Gerenciamento completo da obra,
-                        desde o planejamento até a entrega.
-                    </p>
+        <span className={styles.cardLinha}></span>
 
-                </div>
+    </div>
 
-            </div>
+    <ObraDestaque />
 
-            {/* Imagem principal */}
-
-            <div className={`container ${styles.imageContainer}`}>
-
-                <img
-                    src={obraHero}
-                    alt="Obra Faccon Engenharia"
-                    className={styles.image}
-                />
+</div>
 
             </div>
 

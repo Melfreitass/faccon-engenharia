@@ -1,10 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
 
 :root {
   --azul: #081b38;
   --amarelo: #f6c445;
   --branco: #ffffff;
   --cinza: #f7f8fa;
+  --fonte-titulo: "Cormorant Garamond", serif;
+
+  --fonte-texto: "Inter", sans-serif;
+
 
   --container: 1280px;
 
@@ -24,6 +29,7 @@ html{
 body{
     font-family: "Inter", sans-serif;
     background: var(--branco);
+    font-family: var(--fonte-texto);
     color: var(--azul);
 }
 
@@ -49,7 +55,8 @@ ul{
 }
 
 .container{
-    max-width:var(--container);
-    margin:auto;
-    padding:0 24px;
+    max-width: var(--container);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
 }

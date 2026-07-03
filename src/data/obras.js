@@ -1,26 +1,31 @@
-export const obras = [
-  {
-    id: 1,
+import capaPanobianco from "../assets/images/obras/panobianco/extrema-capa.jpeg";
+import fachadaPanobianco from "../assets/images/obras/panobianco/fachada3d.jpeg";
 
-    slug: "panobianco-tremembe",
+export const OBRAS = [
+    {
+        id: 1,
 
-    nome: "Panobianco Tremembé",
+        destaque: true,
 
-    cidade: "Tremembé - SP",
+        slug: "panobianco-extrema",
 
-    tipo: "Reforma Comercial",
+        cliente: "Panobianco Academias",
 
-    capa: "...",
+        nome: "Panobianco Extrema",
 
-    imagens: [
-      "...",
-      "...",
-      "...",
-    ],
+        unidade: "Extrema",
 
-    projeto3D: [
-      "...",
-      "..."
-    ]
-  },
+        cidade: "Extrema - MG",
+
+        status: "concluida",
+
+        capa: capaPanobianco,
+
+        fachada3D: fachadaPanobianco,
+
+        descricao:
+            "Gerenciamento completo da obra, desde o planejamento até a entrega.",
+
+        imagens: []
+    }
 ];
