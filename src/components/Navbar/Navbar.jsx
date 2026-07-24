@@ -1,6 +1,6 @@
 import styles from "./Navbar.module.css";
 import { NavLink } from "react-router-dom";
-import { EMPRESA } from "../../constants/empresa";
+import { EMPRESA } from "../../constants/empresa.js";
 import logo from "../../assets/logos/logoFaccon.png";
 import { FaWhatsapp, FaArrowRight } from "react-icons/fa";
 

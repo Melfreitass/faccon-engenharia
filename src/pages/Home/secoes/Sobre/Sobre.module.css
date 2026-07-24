@@ -1,0 +1,269 @@
+.sobre {
+    padding: 140px 0;
+    background: var(--branco);
+}
+
+.content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 90px;
+}
+
+/* =======================
+        IMAGENS
+======================= */
+
+.images {
+    position: relative;
+    width: 520px;
+    flex-shrink: 0;
+}
+
+.imagePrincipal {
+    width: 380px;
+    height: 520px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,.08);
+}
+
+.imagePrincipal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.imageSecundaria {
+    position: absolute;
+    right: 0;
+    bottom: 90px;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 24px;
+    overflow: hidden;
+
+    border: 6px solid var(--branco);
+
+    box-shadow: 0 20px 45px rgba(0,0,0,.12);
+}
+
+.imageSecundaria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.numeros {
+    margin-top: 24px;
+
+    display: flex;
+    gap: 16px;
+}
+
+.numero {
+    flex: 1;
+
+    background: white;
+
+    border: 1px solid #e8edf4;
+
+    border-radius: 18px;
+
+    padding: 22px;
+}
+
+.numero h3 {
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--azul);
+}
+
+.numero span {
+    display: block;
+    margin-top: 6px;
+
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    color: #667085;
+}
+
+/* =======================
+        TEXTO
+======================= */
+
+.info {
+    flex: 1;
+    max-width: 620px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 24px;
+
+    color: #6d7b92;
+
+    font-size: .75rem;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+.info h2 {
+    margin-bottom: 30px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 4rem;
+
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+.info h2 span {
+    font-style: italic;
+}
+
+.info p {
+    margin-bottom: 22px;
+
+    color: #566377;
+
+    line-height: 1.9;
+
+    font-size: 1.05rem;
+}
+
+/* =======================
+      DIFERENCIAIS
+======================= */
+
+.lista {
+    margin: 45px 0;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px 32px;
+}
+
+.lista div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #445166;
+
+    font-weight: 500;
+}
+
+.lista svg {
+    color: var(--amarelo);
+    font-size: 1rem;
+}
+
+/* =======================
+        BOTÃO
+======================= */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 34px;
+
+    border-radius: 999px;
+
+    background: var(--azul);
+
+    color: white;
+
+    font-weight: 600;
+
+    transition: .35s;
+}
+
+.botao:hover {
+    transform: translateY(-4px);
+    background: #0f2d5f;
+}
+
+.botao svg {
+    transition: .3s;
+}
+
+.botao:hover svg {
+    transform: translateX(5px);
+}
+
+/* =======================
+      RESPONSIVO
+======================= */
+
+@media (max-width: 1100px) {
+
+    .content {
+        flex-direction: column;
+    }
+
+    .images {
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .imagePrincipal {
+        width: 100%;
+    }
+
+    .imageSecundaria {
+        width: 170px;
+        height: 170px;
+    }
+
+    .info {
+        max-width: 100%;
+    }
+
+    .info h2 {
+        font-size: 3.2rem;
+    }
+
+    .lista {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sobre {
+        padding: 90px 0;
+    }
+
+    .info h2 {
+        font-size: 2.6rem;
+    }
+
+    .numeros {
+        flex-direction: column;
+    }
+
+    .imageSecundaria {
+        width: 150px;
+        height: 150px;
+    }
+
+}
