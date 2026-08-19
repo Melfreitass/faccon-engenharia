@@ -54,9 +54,7 @@ function Sobre() {
                         </span>
 
                         <h2>
-                            Uma engenharia construída sobre
-                            <span> organização, estratégia </span>
-                            e resultado.
+                            Sobre a empresa
                         </h2>
 
                         <p>
@@ -78,30 +76,6 @@ function Sobre() {
                             às necessidades específicas do cliente e do
                             empreendimento. Cuidamos da sua obra como se fosse nossa.
                         </p>
-
-                        <div className={styles.lista}>
-
-                            <div>
-                                <FaCheckCircle />
-                                <span>Gerenciamento completo da obra</span>
-                            </div>
-
-                            <div>
-                                <FaCheckCircle />
-                                <span>Controle de custos e prazos</span>
-                            </div>
-
-                            <div>
-                                <FaCheckCircle />
-                                <span>Coordenação de fornecedores</span>
-                            </div>
-
-                            <div>
-                                <FaCheckCircle />
-                                <span>Acompanhamento técnico especializado</span>
-                            </div>
-
-                        </div>
 
                         <a
                             href={`https://wa.me/${EMPRESA.whatsapp}`}

@@ -1,0 +1,333 @@
+.obras {
+    padding: 90px 0;
+    background: var(--azul);
+    color: var(--branco);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+        CABEÇALHO
+========================= */
+
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: var(--amarelo);
+
+    font-size: .7rem;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.header h2 {
+    font-family: var(--fonte-titulo);
+
+    font-size: 3.5rem;
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+.header h2 span {
+    color: var(--amarelo);
+    font-style: italic;
+}
+
+.header p {
+    margin-top: 14px;
+
+    max-width: 500px;
+
+    color: rgba(255, 255, 255, .68);
+
+    font-size: .95rem;
+    line-height: 1.6;
+}
+
+
+/* =========================
+       VER TODAS
+========================= */
+
+.verTodas {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 18px;
+
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 999px;
+
+    color: var(--branco);
+
+    font-size: .75rem;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.verTodas:hover {
+    background: var(--amarelo);
+    border-color: var(--amarelo);
+
+    color: var(--azul);
+}
+
+.verTodas svg {
+    font-size: .7rem;
+}
+
+
+/* =========================
+          GRID
+========================= */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+/* =========================
+          CARD
+========================= */
+
+.card {
+    overflow: hidden;
+
+    background: #102746;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 18px;
+
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(246, 196, 69, .35);
+
+    box-shadow: 0 20px 45px rgba(0, 0, 0, .25);
+}
+
+
+/* =========================
+          IMAGEM
+========================= */
+
+.imagem {
+    width: 100%;
+    height: 225px;
+
+    overflow: hidden;
+}
+
+.imagem img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: .5s;
+}
+
+.card:hover .imagem img {
+    transform: scale(1.04);
+}
+
+
+/* =========================
+          INFO
+========================= */
+
+.info {
+    padding: 21px 22px 20px;
+}
+
+.info h3 {
+    margin-bottom: 15px;
+
+    font-family: var(--fonte-titulo);
+
+    font-size: 1.7rem;
+    font-weight: 500;
+
+    line-height: 1.1;
+
+    color: var(--branco);
+}
+
+
+/* =========================
+        DETALHES
+========================= */
+
+.detalhes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+}
+
+.detalhes span {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: rgba(255, 255, 255, .65);
+
+    font-size: .8rem;
+}
+
+.detalhes svg {
+    color: var(--amarelo);
+
+    font-size: .75rem;
+}
+
+
+/* =========================
+        VER PROJETO
+========================= */
+
+.verProjeto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 15px;
+
+    border-top: 1px solid rgba(255, 255, 255, .09);
+
+    color: var(--amarelo);
+
+    font-size: .82rem;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.verProjeto svg {
+    transition: .3s;
+}
+
+.verProjeto:hover svg {
+    transform: translateX(5px);
+}
+
+
+/* =========================
+       BOTÃO FINAL
+========================= */
+
+.botaoObras {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    align-self: center;
+
+    gap: 10px;
+
+    margin-top: 38px;
+
+    padding: 14px 26px;
+
+    border-radius: 999px;
+
+    background: var(--amarelo);
+
+    color: var(--azul);
+
+    font-size: .82rem;
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+.botaoObras:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 30px rgba(246, 196, 69, .2);
+}
+
+.botaoObras svg {
+    transition: .3s;
+}
+
+.botaoObras:hover svg {
+    transform: translateX(4px);
+}
+
+
+/* =========================
+        RESPONSIVO
+========================= */
+
+@media (max-width: 900px) {
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .header {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 22px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .obras {
+        padding: 70px 0;
+    }
+
+    .header h2 {
+        font-size: 2.7rem;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem {
+        height: 220px;
+    }
+
+    .verTodas {
+        display: none;
+    }
+
+}

@@ -1,0 +1,64 @@
+.barra {
+    width: 100%;
+    overflow: hidden;
+
+    background: var(--azul);
+
+    padding: 18px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, .06);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.marca {
+    display: flex;
+    width: max-content;
+
+    animation: movimento 28s linear infinite;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    padding-right: 35px;
+
+    white-space: nowrap;
+}
+
+.item span {
+    color: rgba(255, 255, 255, .85);
+
+    font-size: .75rem;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.item strong {
+    color: var(--amarelo);
+
+    font-size: 1rem;
+}
+
+/* Movimento contínuo */
+
+@keyframes movimento {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Evita movimento para quem prefere menos animação */
+
+@media (prefers-reduced-motion: reduce) {
+    .marca {
+        animation: none;
+    }
+}

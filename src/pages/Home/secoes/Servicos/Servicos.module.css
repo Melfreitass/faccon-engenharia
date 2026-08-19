@@ -1,0 +1,219 @@
+.servicos {
+    padding: 80px 0;
+    background: var(--branco);
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+        CABEÇALHO
+========================= */
+
+.header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #718096;
+
+    font-size: .7rem;
+    font-weight: 700;
+
+    letter-spacing: 2.5px;
+}
+
+.header h2 {
+    font-family: var(--fonte-titulo);
+
+    font-size: 3rem;
+    font-weight: 500;
+
+    line-height: 1;
+}
+
+.header h2 span {
+    color:rgb(0, 0, 0);
+    font-style: italic;
+}
+
+.verTodos {
+    padding: 10px 17px;
+
+    border: 1px solid #dce2ea;
+    border-radius: 999px;
+
+    color: var(--azul);
+
+    font-size: .72rem;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.verTodos:hover {
+    background: var(--azul);
+    color: var(--branco);
+    border-color: var(--azul);
+}
+
+
+/* =========================
+          CARDS
+========================= */
+
+.lista {
+    display: grid;
+
+    grid-template-columns: repeat(6, 1fr);
+
+    gap: 16px;
+}
+
+
+/* Os 3 primeiros */
+.card:nth-child(1),
+.card:nth-child(2),
+.card:nth-child(3) {
+    grid-column: span 2;
+}
+
+
+/* Os 2 últimos */
+.card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+.card {
+    min-height: 190px;
+
+    padding: 22px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e5eaf0;
+    border-radius: 14px;
+
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+
+    border-color: #d5dce5;
+
+    box-shadow: 0 15px 35px rgba(8, 27, 56, .08);
+}
+
+
+/* =========================
+           ÍCONE
+========================= */
+
+.icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin-bottom: 18px;
+
+    border-radius: 10px;
+
+    background: var(--azul);
+
+    color: var(--amarelo);
+
+    font-size: .9rem;
+}
+
+
+/* =========================
+          TÍTULO
+========================= */
+
+.card h3 {
+    margin-bottom: 9px;
+
+    color: var(--azul);
+
+    font-size: .95rem;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+
+/* =========================
+        DESCRIÇÃO
+========================= */
+
+.card p {
+    color: #68758a;
+
+    font-size: .75rem;
+
+    line-height: 1.55;
+}
+
+
+/* =========================
+        RESPONSIVO
+========================= */
+
+@media (max-width: 900px) {
+
+    .lista {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card:nth-child(1),
+    .card:nth-child(2),
+    .card:nth-child(3),
+    .card:nth-child(4),
+    .card:nth-child(5) {
+        grid-column: auto;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .servicos {
+        padding: 60px 0;
+    }
+
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .header h2 {
+        font-size: 2.4rem;
+    }
+
+    .lista {
+        grid-template-columns: 1fr;
+    }
+
+}

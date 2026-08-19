@@ -1,31 +1,57 @@
-import capaPanobianco from "../assets/images/obras/panobianco/extrema-capa.jpeg";
-import fachadaPanobianco from "../assets/images/obras/panobianco/fachada3d.jpeg";
+import panobiancoTremembe from "../assets/images/obras/panobianco/extrema-capa.jpeg";
+import miraBootcamp from "../assets/images/obras/panobianco/extrema-capa.jpeg";
+import panobiancoPederneiras from "../assets/images/obras/panobianco/extrema-capa.jpeg";
+import panobiancoGuaxupe from "../assets/images/obras/panobianco/extrema-capa.jpeg";
+import panobiancoZanchi from "../assets/images/obras/panobianco/extrema-capa.jpeg";
 
 export const OBRAS = [
     {
-        id: 1,
-
+        slug: "panobianco-tremembe",
+        nome: "Panobianco Tremembé",
+        cidade: "Tremembé",
+        estado: "SP",
+        tipo: "Reforma Comercial",
+        imagem: panobiancoTremembe,
         destaque: true,
+    },
 
-        slug: "panobianco-extrema",
+    {
+        slug: "mira-bootcamp",
+        nome: "Mira Bootcamp",
+        cidade: "Nova Europa",
+        estado: "SP",
+        tipo: "Construção",
+        imagem: miraBootcamp,
+        destaque: true,
+    },
 
-        cliente: "Panobianco Academias",
+    {
+        slug: "panobianco-pederneiras",
+        nome: "Panobianco Pederneiras",
+        cidade: "Pederneiras",
+        estado: "SP",
+        tipo: "Academia",
+        imagem: panobiancoPederneiras,
+        destaque: true,
+    },
 
-        nome: "Panobianco Extrema",
+    {
+        slug: "panobianco-guaxupe",
+        nome: "Panobianco Guaxupé",
+        cidade: "Guaxupé",
+        estado: "MG",
+        tipo: "Academia",
+        imagem: panobiancoGuaxupe,
+        destaque: false,
+    },
 
-        unidade: "Extrema",
-
-        cidade: "Extrema - MG",
-
-        status: "concluida",
-
-        capa: capaPanobianco,
-
-        fachada3D: fachadaPanobianco,
-
-        descricao:
-            "Gerenciamento completo da obra, desde o planejamento até a entrega.",
-
-        imagens: []
-    }
+    {
+        slug: "panobianco-zanchi",
+        nome: "Panobianco Zanchi",
+        cidade: "Presidente Prudente",
+        estado: "SP",
+        tipo: "Academia",
+        imagem: panobiancoZanchi,
+        destaque: false,
+    },
 ];
