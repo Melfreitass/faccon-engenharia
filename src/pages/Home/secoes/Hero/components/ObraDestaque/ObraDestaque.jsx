@@ -17,7 +17,7 @@ function ObraDestaque() {
             <div className={styles.imagemContainer}>
 
                 <img
-                    src={obra.capa}
+                    src={obra.imagem}
                     alt={obra.nome}
                     className={styles.imagem}
                 />
