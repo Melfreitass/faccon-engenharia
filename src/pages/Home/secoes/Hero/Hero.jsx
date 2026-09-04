@@ -38,7 +38,7 @@ function Hero() {
                         A Faccon Engenharia assume o gerenciamento completo 
                                                 <br />
 
-                        completo da sua obra, garantindo prazo, qualidade e o 
+                        da sua obra, garantindo prazo, qualidade e o 
                                                 <br />
 
                         melhor uso do seu investimento.

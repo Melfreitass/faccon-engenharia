@@ -33,12 +33,12 @@ function Sobre() {
                         <div className={styles.numeros}>
 
                             <div className={styles.numero}>
-                                <h3>12+</h3>
+                                <h3>?+</h3>
                                 <span>Anos de experiência</span>
                             </div>
 
                             <div className={styles.numero}>
-                                <h3>80+</h3>
+                                <h3>?+</h3>
                                 <span>Obras entregues</span>
                             </div>
 
