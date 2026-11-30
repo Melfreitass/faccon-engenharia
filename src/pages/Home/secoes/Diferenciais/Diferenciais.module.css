@@ -280,3 +280,59 @@
     }
 
 }
+
+/*Notebook */
+
+@media (min-width: 993px) and (max-width: 1400px) {
+    .diferenciais {
+        padding: 65px 0;
+    }
+
+    .container {
+        gap: 45px;
+    }
+
+    .left {
+        width: 36%;
+    }
+
+    .left h2 {
+        font-size: 3.4rem;
+        line-height: 1;
+    }
+
+    .left p {
+        font-size: .92rem;
+        line-height: 1.7;
+    }
+
+    .badge {
+        font-size: .75rem;
+        margin-bottom: 20px;
+    }
+
+    .right {
+        width: 64%;
+        gap: 16px;
+    }
+
+    .card {
+        min-height: 175px;
+        padding: 22px;
+    }
+
+    .card h3 {
+        font-size: 1.15rem;
+    }
+
+    .card p {
+        font-size: .85rem;
+        line-height: 1.55;
+    }
+
+    .icon {
+        width: 46px;
+        height: 46px;
+        font-size: 1.2rem;
+    }
+}

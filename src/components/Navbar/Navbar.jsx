@@ -1,11 +1,10 @@
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
 import styles from "./Navbar.module.css";
 
-import { NavLink } from "react-router-dom";
-
 import { EMPRESA } from "../../constants/empresa.js";
-
 import logo from "../../assets/logos/logoFaccon.png";
 
 import {
@@ -15,20 +14,78 @@ import {
     FaTimes
 } from "react-icons/fa";
 
-
 function Navbar() {
-
     const [menuAberto, setMenuAberto] = useState(false);
 
+    const { pathname, hash } = useLocation();
+    const navigate = useNavigate();
+
+    const paginaInicial = pathname === "/";
 
     const fecharMenu = () => {
         setMenuAberto(false);
     };
 
+    // Navegação para as seções da Home
+    const irParaSecao = (secao) => {
+        fecharMenu();
+
+        if (pathname !== "/") {
+            navigate(`/#${secao}`);
+        } else {
+            navigate(`/#${secao}`);
+        }
+    };
+
+    // Depois de chegar à Home, rola até a seção solicitada
+    useEffect(() => {
+        if (pathname === "/" && hash) {
+            const secao = hash.replace("#", "");
+
+            const rolarParaSecao = () => {
+                const elemento = document.getElementById(secao);
+
+                if (elemento) {
+                    elemento.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+            };
+
+            const timeout = setTimeout(rolarParaSecao, 150);
+
+            return () => clearTimeout(timeout);
+        }
+    }, [pathname, hash]);
+
+    // Controle do fundo do cabeçalho
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const verificarScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+
+        verificarScroll();
+
+        window.addEventListener("scroll", verificarScroll);
+
+        return () => {
+            window.removeEventListener("scroll", verificarScroll);
+        };
+    }, []);
+
+    const headerComFundo =
+        scrolled || menuAberto || !paginaInicial;
+
+    const classeHeader = `
+        ${styles.header}
+        ${headerComFundo ? styles.headerScrolled : ""}
+    `;
 
     return (
-
-        <header className={styles.header}>
+        <header className={classeHeader}>
 
             <div className={`container ${styles.container}`}>
 
@@ -45,13 +102,14 @@ function Navbar() {
                     />
                 </NavLink>
 
-
                 {/* MENU DESKTOP */}
 
                 <nav className={styles.nav}>
 
                     <NavLink
                         to="/"
+                        end
+                        onClick={fecharMenu}
                         className={({ isActive }) =>
                             isActive
                                 ? `${styles.link} ${styles.active}`
@@ -61,25 +119,25 @@ function Navbar() {
                         Início
                     </NavLink>
 
-
-                    <a
-                        href="#sobre"
+                    <button
+                        type="button"
                         className={styles.link}
+                        onClick={() => irParaSecao("sobre")}
                     >
                         Sobre
-                    </a>
+                    </button>
 
-
-                    <a
-                        href="#servicos"
+                    <button
+                        type="button"
                         className={styles.link}
+                        onClick={() => irParaSecao("servicos")}
                     >
                         Serviços
-                    </a>
-
+                    </button>
 
                     <NavLink
                         to="/obras"
+                        onClick={fecharMenu}
                         className={({ isActive }) =>
                             isActive
                                 ? `${styles.link} ${styles.active}`
@@ -89,40 +147,35 @@ function Navbar() {
                         Obras
                     </NavLink>
 
-
-                    <a
-                        href="#contato"
+                    <button
+                        type="button"
                         className={styles.link}
+                        onClick={() => irParaSecao("contato")}
                     >
                         Contato
-                    </a>
+                    </button>
 
                 </nav>
-
 
                 {/* AÇÕES */}
 
                 <div className={styles.acoes}>
 
-                    {/* BOTÃO DESKTOP */}
-
                     <a
                         href={`https://wa.me/${EMPRESA.whatsapp}`}
                         className={styles.botao}
+                        target="_blank"
+                        rel="noopener noreferrer"
                     >
                         <FaWhatsapp className={styles.icone} />
-
-                        <span>
-                            Fale com a Faccon
-                        </span>
-
+                        <span>Fale com a Faccon</span>
                         <FaArrowRight className={styles.seta} />
                     </a>
-
 
                     {/* BOTÃO MOBILE */}
 
                     <button
+                        type="button"
                         className={styles.menuButton}
                         onClick={() => setMenuAberto(!menuAberto)}
                         aria-label={
@@ -130,56 +183,48 @@ function Navbar() {
                                 ? "Fechar menu"
                                 : "Abrir menu"
                         }
+                        aria-expanded={menuAberto}
                     >
-                        {menuAberto
-                            ? <FaTimes />
-                            : <FaBars />
-                        }
+                        {menuAberto ? <FaTimes /> : <FaBars />}
                     </button>
 
                 </div>
 
             </div>
 
-
             {/* MENU MOBILE */}
 
             <div
                 className={`${styles.menuMobile} ${
-                    menuAberto
-                        ? styles.menuAberto
-                        : ""
+                    menuAberto ? styles.menuAberto : ""
                 }`}
             >
-
                 <nav>
 
                     <NavLink
                         to="/"
+                        end
                         className={styles.mobileLink}
                         onClick={fecharMenu}
                     >
                         Início
                     </NavLink>
 
-
-                    <a
-                        href="/#sobre"
+                    <button
+                        type="button"
                         className={styles.mobileLink}
-                        onClick={fecharMenu}
+                        onClick={() => irParaSecao("sobre")}
                     >
                         Sobre
-                    </a>
+                    </button>
 
-
-                    <a
-                        href="/#servicos"
+                    <button
+                        type="button"
                         className={styles.mobileLink}
-                        onClick={fecharMenu}
+                        onClick={() => irParaSecao("servicos")}
                     >
                         Serviços
-                    </a>
-
+                    </button>
 
                     <NavLink
                         to="/obras"
@@ -189,35 +234,33 @@ function Navbar() {
                         Obras
                     </NavLink>
 
-
-                    <a
-                        href="/#contato"
+                    <button
+                        type="button"
                         className={styles.mobileLink}
-                        onClick={fecharMenu}
+                        onClick={() => irParaSecao("contato")}
                     >
                         Contato
-                    </a>
-
+                    </button>
 
                     <a
                         href={`https://wa.me/${EMPRESA.whatsapp}`}
                         className={styles.mobileCta}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         onClick={fecharMenu}
                     >
                         <FaWhatsapp />
-
                         Fale com a Faccon
-
                         <FaArrowRight />
                     </a>
 
                 </nav>
-
             </div>
 
         </header>
     );
 }
 
-
 export default Navbar;
+
+

@@ -1,14 +1,39 @@
+
+/* =========================================
+   HEADER
+========================================= */
+
 .header {
     position: fixed;
     top: 0;
     left: 0;
 
     width: 100%;
-
     z-index: 1000;
 
-    transition: all 0.3s ease;
+    background: transparent;
+
+    transition:
+        background .35s ease,
+        box-shadow .35s ease,
+        backdrop-filter .35s ease;
 }
+
+/* HEADER AO ROLAR */
+
+.headerScrolled {
+    background: rgba(8, 27, 56, .97);
+
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .14);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .container {
     height: 90px;
@@ -16,35 +41,53 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    transition: height .3s ease;
 }
+
+
+/* =========================================
+   LOGO
+========================================= */
 
 .logo {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .logo img {
-    height: 150px;
     display: block;
+
+    width: auto;
+    height: 105px;
+
+    object-fit: contain;
 }
+
+
+/* =========================================
+   MENU DESKTOP
+========================================= */
 
 .nav {
     display: flex;
     align-items: center;
-    gap: 40px;
+    gap: 38px;
 }
 
 .link {
     position: relative;
 
     color: var(--branco);
-
     text-decoration: none;
 
-    font-size: 0.95rem;
+    font-size: .95rem;
     font-weight: 500;
 
-    transition: 0.3s ease;
+    white-space: nowrap;
+
+    transition: color .3s ease;
 }
 
 .link:hover {
@@ -62,7 +105,6 @@
     height: 2px;
 
     background: var(--amarelo);
-
     border-radius: 20px;
 
     transition: width .3s ease;
@@ -77,9 +119,15 @@
     color: var(--amarelo);
 }
 
+
+/* =========================================
+   AÇÕES
+========================================= */
+
 .acoes {
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .botao {
@@ -87,16 +135,17 @@
     align-items: center;
     gap: 10px;
 
-    padding: 14px 24px;
+    padding: 14px 23px;
 
     background: var(--amarelo);
-
     color: var(--azul);
 
     text-decoration: none;
 
-    font-size: .95rem;
+    font-size: .9rem;
     font-weight: 600;
+
+    white-space: nowrap;
 
     border-radius: 999px;
 
@@ -106,25 +155,25 @@
 .botao:hover {
     transform: translateY(-2px);
 
-    box-shadow: 0 12px 28px rgba(255, 196, 0, .35);
+    box-shadow: 0 10px 25px rgba(255, 196, 0, .25);
+}
+
+.icone {
+    font-size: 1.25rem;
 }
 
 .seta {
     font-size: .8rem;
-
-    transition: transform .3s;
-}
-
-.icone {
-     font-size: 1.3rem;
+    transition: transform .3s ease;
 }
 
 .botao:hover .seta {
     transform: translateX(4px);
 }
 
+
 /* =========================================
-   MENU MOBILE
+   BOTÃO MENU MOBILE
 ========================================= */
 
 .menuButton {
@@ -142,14 +191,11 @@
     border-radius: 50%;
 
     background: rgba(255, 255, 255, .08);
-
     color: var(--branco);
 
     font-size: 1.1rem;
 
     cursor: pointer;
-
-    backdrop-filter: blur(10px);
 
     transition: .3s ease;
 }
@@ -160,7 +206,9 @@
 }
 
 
-/* MENU MOBILE FECHADO */
+/* =========================================
+   MENU MOBILE
+========================================= */
 
 .menuMobile {
     display: none;
@@ -168,28 +216,38 @@
 
 
 /* =========================================
-   1200px
+   NOTEBOOK
 ========================================= */
 
 @media (max-width: 1200px) {
 
-    .nav {
-        gap: 28px;
+    .container {
+        height: 82px;
     }
 
     .logo img {
-        height: 125px;
+        height: 92px;
+    }
+
+    .nav {
+        gap: 25px;
+    }
+
+    .link {
+        font-size: .88rem;
     }
 
     .botao {
-        padding: 13px 21px;
-        font-size: .9rem;
+        gap: 8px;
+        padding: 12px 18px;
+        font-size: .84rem;
     }
+
 }
 
 
 /* =========================================
-   992px
+   TABLET
 ========================================= */
 
 @media (max-width: 992px) {
@@ -200,8 +258,7 @@
     }
 
     .logo img {
-        height: 42px;
-        width: auto;
+        height: 88px;
     }
 
     /* Esconde menu desktop */
@@ -210,25 +267,21 @@
         display: none;
     }
 
-    /* Esconde botão desktop */
-
     .botao {
         display: none;
     }
 
-    /* Mostra hamburger */
+    /* Mostra botão do menu */
 
     .menuButton {
         display: flex;
     }
 
-
-    /* MENU */
+    /* MENU MOBILE */
 
     .menuMobile {
         position: absolute;
-
-        top: 76px;
+        top: 100%;
         left: 0;
 
         width: 100%;
@@ -252,7 +305,6 @@
             visibility .3s ease;
     }
 
-
     .menuAberto {
         opacity: 1;
         visibility: visible;
@@ -260,21 +312,20 @@
         transform: translateY(0);
     }
 
-
     .menuMobile nav {
         display: flex;
         flex-direction: column;
 
-        padding: 15px 0 22px;
+        padding: 12px 0 22px;
     }
-
 
     .mobileLink {
         padding: 15px 5px;
 
         color: var(--branco);
+        text-decoration: none;
 
-        font-size: 1rem;
+        font-size: .95rem;
         font-weight: 500;
 
         border-bottom: 1px solid rgba(255, 255, 255, .08);
@@ -282,12 +333,11 @@
         transition: .3s ease;
     }
 
-
-    .mobileLink:hover {
+    .mobileLink:hover,
+    .mobileLink.active {
         color: var(--amarelo);
         padding-left: 10px;
     }
-
 
     .mobileCta {
         display: flex;
@@ -297,23 +347,24 @@
         gap: 10px;
 
         margin-top: 20px;
-
         padding: 14px 20px;
 
         border-radius: 999px;
 
         background: var(--amarelo);
-
         color: var(--azul);
+
+        text-decoration: none;
 
         font-size: .9rem;
         font-weight: 600;
     }
+
 }
 
 
 /* =========================================
-   600px
+   CELULAR
 ========================================= */
 
 @media (max-width: 600px) {
@@ -324,7 +375,8 @@
     }
 
     .logo img {
-        height: 150px;
+        height: 82px;
+        max-width: 175px;
     }
 
     .menuButton {
@@ -335,14 +387,14 @@
     }
 
     .menuMobile {
-        top: 70px;
         padding: 0 20px;
     }
+
 }
 
 
 /* =========================================
-   400px
+   CELULARES PEQUENOS
 ========================================= */
 
 @media (max-width: 400px) {
@@ -353,7 +405,8 @@
     }
 
     .logo img {
-        height: 130px;
+        height: 76px;
+        max-width: 155px;
     }
 
     .menuButton {
@@ -364,7 +417,7 @@
     }
 
     .menuMobile {
-        top: 66px;
         padding: 0 18px;
     }
+
 }

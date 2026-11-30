@@ -1,3 +1,4 @@
+
 import styles from "./Servicos.module.css";
 import { SERVICOS } from "../../../../data/servicos";
 
@@ -9,22 +10,16 @@ function Servicos() {
 
                 <div className={styles.header}>
 
-                    <div>
-                        <span className={styles.eyebrow}>
-                            NOSSOS SERVIÇOS
-                        </span>
+                    <span className={styles.eyebrow}>
+                        NOSSOS SERVIÇOS
+                    </span>
 
-                        <h2>
-                            Nossos <span>serviços</span>
-                        </h2>
-                    </div>
-
-                    <a href="#contato" className={styles.verTodos}>
-                        Ver todos os serviços →
-                    </a>
+                    <h2>
+                        Gestão para cada etapa da{" "}
+                        <span>sua obra.</span>
+                    </h2>
 
                 </div>
-
 
                 <div className={styles.lista}>
 
@@ -42,13 +37,9 @@ function Servicos() {
                                     <Icone />
                                 </div>
 
-                                <h3>
-                                    {servico.titulo}
-                                </h3>
+                                <h3>{servico.titulo}</h3>
 
-                                <p>
-                                    {servico.descricao}
-                                </p>
+                                <p>{servico.descricao}</p>
 
                             </article>
                         );

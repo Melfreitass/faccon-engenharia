@@ -1,0 +1,302 @@
+
+/* =======================
+          BANNER
+======================= */
+
+.banner {
+    background: var(--azul);
+    padding: 90px 0 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bannerContainer {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow,
+.subtitulo {
+    display: block;
+    color: var(--amarelo);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.banner h1 {
+    margin-top: 18px;
+    color: var(--branco);
+    font-family: var(--fonte-titulo);
+    font-size: 4.5rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.banner h1 span {
+    color: var(--amarelo);
+    font-style: italic;
+}
+
+.banner p {
+    max-width: 500px;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, .78);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =======================
+       PORTFÓLIO
+======================= */
+
+.portfolio {
+    padding: 75px 0 95px;
+    background: var(--branco);
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 35px;
+    margin-bottom: 38px;
+}
+
+.cabecalho h2 {
+    margin-top: 12px;
+    color: var(--azul);
+    font-family: var(--fonte-titulo);
+    font-size: 2.8rem;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.cabecalho h2 span {
+    font-style: italic;
+}
+
+.cabecalho p {
+    max-width: 360px;
+    color: #667085;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+/* =======================
+          CARDS
+======================= */
+
+.lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 22px;
+}
+
+.card {
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 0;
+    overflow: hidden;
+    background: var(--branco);
+    border: 1px solid #e9edf2;
+    border-radius: 13px;
+    transition: .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(8, 27, 56, .09);
+}
+
+/* =======================
+      ESPAÇO DA IMAGEM
+======================= */
+
+.imagem {
+    width: 100%;
+    height: 225px;
+    overflow: hidden;
+    background: #e9edf2;
+}
+
+.placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(145deg, #e9edf2, #dce3eb);
+    color: #8794a6;
+}
+
+.placeholder svg {
+    font-size: 2rem;
+    color: var(--azul);
+    opacity: .55;
+}
+
+.placeholder span {
+    font-size: .78rem;
+    letter-spacing: .5px;
+}
+
+/* =======================
+       INFORMAÇÕES
+======================= */
+
+.info {
+    padding: 20px 21px 22px;
+}
+
+.empresa {
+    display: block;
+    margin-bottom: 7px;
+    color: #a27c13;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.info h3 {
+    margin-bottom: 12px;
+    color: var(--azul);
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.localizacao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #758195;
+    font-size: .82rem;
+}
+
+.localizacao svg {
+    flex-shrink: 0;
+    color: var(--amarelo);
+}
+
+/* =======================
+         NOTEBOOK
+======================= */
+
+@media (max-width: 1200px) {
+    .banner h1 {
+        font-size: 4rem;
+    }
+
+    .imagem {
+        height: 200px;
+    }
+
+    .info h3 {
+        font-size: 1.35rem;
+    }
+}
+
+/* =======================
+          TABLET
+======================= */
+
+@media (max-width: 900px) {
+    .banner {
+        padding: 75px 0;
+    }
+
+    .banner h1 {
+        font-size: 3.5rem;
+    }
+
+    .portfolio {
+        padding: 65px 0 80px;
+    }
+
+    .cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .cabecalho h2 {
+        font-size: 2.5rem;
+    }
+
+    .card {
+        flex-basis: calc((100% - 22px) / 2);
+    }
+
+    .imagem {
+        height: 210px;
+    }
+}
+
+/* =======================
+          CELULAR
+======================= */
+
+@media (max-width: 600px) {
+    .banner {
+        padding: 65px 0;
+    }
+
+    .banner h1 {
+        font-size: 3rem;
+    }
+
+    .banner p {
+        font-size: .9rem;
+    }
+
+    .portfolio {
+        padding: 55px 0 70px;
+    }
+
+    .cabecalho h2 {
+        font-size: 2.2rem;
+    }
+
+    .cabecalho p {
+        font-size: .85rem;
+    }
+
+    .lista {
+        gap: 22px;
+    }
+
+    .card {
+        flex-basis: 100%;
+    }
+
+    .imagem {
+        height: 220px;
+    }
+
+    .info {
+        padding: 18px;
+    }
+
+    .info h3 {
+        font-size: 1.45rem;
+    }
+}
+
+/* =======================
+       CELULAR PEQUENO
+======================= */
+
+@media (max-width: 380px) {
+    .banner h1 {
+        font-size: 2.6rem;
+    }
+
+    .imagem {
+        height: 190px;
+    }
+}

@@ -1,45 +1,38 @@
+
 import {
     FaHardHat,
     FaCalendarAlt,
-    FaMoneyBillWave,
-    FaUsers,
+    FaTruck,
     FaClipboardCheck
 } from "react-icons/fa";
 
 export const SERVICOS = [
     {
         id: 1,
-        titulo: "Gerenciamento de obras",
+        titulo: "Gestão integral da obra",
         descricao:
-            "Coordenação completa de todas as etapas do projeto, da pré-obra à entrega final.",
+            "Coordenação das etapas da sua obra, até a entrega final.",
         icone: FaHardHat,
     },
     {
         id: 2,
         titulo: "Planejamento e cronograma",
         descricao:
-            "Elaboração de cronograma físico-financeiro, com fases e marcos bem definidos.",
+            "Cronograma físico-financeiro com fases da obra, prazos e marcos bem definidos, com visibilidade dos gastos e prevenção de desperdícios.",
         icone: FaCalendarAlt,
     },
     {
         id: 3,
-        titulo: "Controle de custos e orçamento",
+        titulo: "Suprimentos e fornecedores",
         descricao:
-            "Gestão financeira da obra com acompanhamento contínuo e controle dos investimentos.",
-        icone: FaMoneyBillWave,
+            "Cotação, negociação e gestão de fornecedores, prestadores de serviço e contratos.",
+        icone: FaTruck,
     },
     {
         id: 4,
-        titulo: "Coordenação de fornecedores",
+        titulo: "Acompanhamento técnico de engenheiro",
         descricao:
-            "Seleção, negociação e gestão de fornecedores e prestadores de serviço.",
-        icone: FaUsers,
-    },
-    {
-        id: 5,
-        titulo: "Acompanhamento técnico",
-        descricao:
-            "Visitas e relatórios periódicos com análise de qualidade e conformidade.",
+            "Visitas e relatórios periódicos sobre qualidade, conformidade e andamento da obra.",
         icone: FaClipboardCheck,
     },
 ];

@@ -1,16 +1,20 @@
+
 import styles from "./ObrasDestaque.module.css";
 
 import {
     FaMapMarkerAlt,
-    FaArrowRight,
-    FaBuilding
+    FaArrowRight
 } from "react-icons/fa";
+
+import { Link } from "react-router-dom";
 
 import { OBRAS } from "../../../../data/obras";
 
 function ObrasDestaque() {
 
-    const obrasDestaque = OBRAS.filter((obra) => obra.destaque);
+    const obrasDestaque = OBRAS
+        .filter((obra) => obra.destaque)
+        .slice(0, 3);
 
     return (
         <section className={styles.obras} id="obras">
@@ -18,90 +22,83 @@ function ObrasDestaque() {
             <div className={`container ${styles.container}`}>
 
                 {/* CABEÇALHO */}
+
                 <div className={styles.header}>
 
-                    <div>
+                    <div className={styles.tituloArea}>
+
                         <span className={styles.eyebrow}>
-                            OBRAS EM DESTAQUE
+                            PORTFÓLIO FACCON
                         </span>
 
                         <h2>
-                            Obras <span>realizadas</span>
+                            Obras <span>realizadas.</span>
                         </h2>
 
                         <p>
-                            Conheça alguns dos projetos executados pela
-                            Faccon Engenharia.
+                            Conheça alguns dos projetos executados
+                            pela Faccon Engenharia.
                         </p>
+
                     </div>
 
-                    <a
-                        href="/obras"
+                    <Link
+                        to="/obras"
                         className={styles.verTodas}
                     >
                         Ver todas as obras
                         <FaArrowRight />
-                    </a>
+                    </Link>
 
                 </div>
 
 
-                {/* GRID DE OBRAS */}
-                <div className={styles.grid}>
+                {/* OBRAS */}
+
+                <div className={styles.lista}>
 
                     {obrasDestaque.map((obra) => (
 
                         <article
                             className={styles.card}
-                            key={obra.id}
+                            key={obra.slug}
                         >
 
                             {/* IMAGEM */}
+
                             <div className={styles.imagem}>
 
-                                <img
-                                    src={obra.imagem}
-                                    alt={obra.nome}
-                                />
+                                {obra.imagem ? (
+                                    <img
+                                        src={obra.imagem}
+                                        alt={obra.nome}
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    <div className={styles.semImagem}>
+                                        Imagem em breve
+                                    </div>
+                                )}
 
                             </div>
 
 
                             {/* INFORMAÇÕES */}
+
                             <div className={styles.info}>
+
+                                <span className={styles.empresa}>
+                                    {obra.tipo}
+                                </span>
 
                                 <h3>
                                     {obra.nome}
                                 </h3>
 
-
-                                <div className={styles.detalhes}>
-
-                                    <span>
-                                        <FaMapMarkerAlt />
-                                        {obra.cidade} • {obra.estado}
-                                    </span>
-
-                                    <span>
-                                        <FaBuilding />
-                                        {obra.tipo}
-                                    </span>
-
-                                </div>
-
-
-                                {/* VER PROJETO */}
-                                <a
-                                    href={`/obras/${obra.id}`}
-                                    className={styles.verProjeto}
-                                >
-                                    <span>
-                                        Ver projeto
-                                    </span>
-
-                                    <FaArrowRight />
-
-                                </a>
+                                <span className={styles.localizacao}>
+                                    <FaMapMarkerAlt />
+                                    {obra.cidade} • {obra.estado}
+                                </span>
 
                             </div>
 
@@ -110,16 +107,6 @@ function ObrasDestaque() {
                     ))}
 
                 </div>
-
-
-                {/* BOTÃO FINAL */}
-                <a
-                    href="/obras"
-                    className={styles.botaoObras}
-                >
-                    Ver todas as obras
-                    <FaArrowRight />
-                </a>
 
             </div>
 
