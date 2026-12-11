@@ -6,6 +6,7 @@ import { FaMapMarkerAlt, FaBuilding } from "react-icons/fa";
 import { OBRAS } from "../../data/obras";
 
 import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer"
 
 function Obras() {
     return (
@@ -92,6 +93,7 @@ function Obras() {
                 </div>
             </section>
 
+            <Footer/>
         </main>
     );
 }

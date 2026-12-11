@@ -7,7 +7,6 @@
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
     z-index: 1000;
 
@@ -58,10 +57,8 @@
 
 .logo img {
     display: block;
-
     width: auto;
     height: 105px;
-
     object-fit: contain;
 }
 
@@ -154,7 +151,6 @@
 
 .botao:hover {
     transform: translateY(-2px);
-
     box-shadow: 0 10px 25px rgba(255, 196, 0, .25);
 }
 
@@ -242,7 +238,6 @@
         padding: 12px 18px;
         font-size: .84rem;
     }
-
 }
 
 
@@ -285,6 +280,7 @@
         left: 0;
 
         width: 100%;
+        box-sizing: border-box;
 
         display: block;
 
@@ -312,17 +308,30 @@
         transform: translateY(0);
     }
 
+    /* ALINHAMENTO DOS LINKS */
+
     .menuMobile nav {
         display: flex;
         flex-direction: column;
+        align-items: stretch;
+
+        width: 100%;
 
         padding: 12px 0 22px;
     }
 
     .mobileLink {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+
+        width: 100%;
+        box-sizing: border-box;
+
         padding: 15px 5px;
 
         color: var(--branco);
+        text-align: left;
         text-decoration: none;
 
         font-size: .95rem;
@@ -339,10 +348,15 @@
         padding-left: 10px;
     }
 
+    /* BOTÃO WHATSAPP */
+
     .mobileCta {
         display: flex;
         align-items: center;
         justify-content: center;
+
+        width: 100%;
+        box-sizing: border-box;
 
         gap: 10px;
 
@@ -359,7 +373,6 @@
         font-size: .9rem;
         font-weight: 600;
     }
-
 }
 
 
@@ -382,14 +395,12 @@
     .menuButton {
         width: 40px;
         height: 40px;
-
         font-size: 1rem;
     }
 
     .menuMobile {
         padding: 0 20px;
     }
-
 }
 
 
@@ -412,12 +423,10 @@
     .menuButton {
         width: 38px;
         height: 38px;
-
         font-size: .95rem;
     }
 
     .menuMobile {
         padding: 0 18px;
     }
-
 }

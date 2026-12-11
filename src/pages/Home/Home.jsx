@@ -5,6 +5,8 @@ import Sobre from "./secoes/Sobre/Sobre";
 import BarraInstitucional from "./secoes/BarraInstitucional/BarraInstitucional";
 import Servicos from "./secoes/Servicos/Servicos";
 import ObrasDestaque from "./secoes/ObrasDestaque/ObrasDestaque";
+import Footer from "../../components/Footer/Footer"
+import Contato from "../../components/contato/Contato";
 
 function Home() {
     return (
@@ -16,6 +18,8 @@ function Home() {
             <Servicos />
             <ObrasDestaque />
             <Sobre />
+            <Contato />
+            <Footer />
         </>
     );
 }
