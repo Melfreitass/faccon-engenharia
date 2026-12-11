@@ -4,11 +4,11 @@ import imgBootcamp from "../assets/images/obras/mira/bootcamp.jpeg";
 import imgExtrema from "../assets/images/obras/panobianco/extrema.jpeg";
 import imgIbiuna from "../assets/images/obras/panobianco/ibiuna.jpeg";
 import imgItapevi from "../assets/images/obras/panobianco/itapevi.jpeg";
-import imgPqBandeiras from "../assets/images/obras/panobianco/parque-bandeiras.jpg";
 import imgPresidentePrudente from "../assets/images/obras/panobianco/presidente-prudente.jpeg";
 import imgSantaFe from "../assets/images/obras/panobianco/santa-fe-do-sul.jpeg";
 import imgSaoJose from "../assets/images/obras/panobianco/sao-jose-dos-campos.jpeg";
 import imgSorocaba from "../assets/images/obras/panobianco/sorocaba.jpeg";
+import imgAraxa from "../assets/images/obras/panobianco/araxa.png"
 
 
 export const OBRAS = [
@@ -119,7 +119,7 @@ export const OBRAS = [
         tipo: "Academia",
         cidade: "Araxá",
         estado: "MG",
-        imagem: null,
+        imagem: imgAraxa,
         destaque: false,
     },
 ];
